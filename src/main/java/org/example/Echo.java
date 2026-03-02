@@ -1,10 +1,9 @@
 package org.example;
 
-
 import java.util.Objects;
 
 public class Echo {
-  public static void main( String[] args ) {
+  public static void main(String[] args) {
     final int port = 7007; // Since 7 cause permission denied
     final ServerType serverType = resolveServerType(args);
 

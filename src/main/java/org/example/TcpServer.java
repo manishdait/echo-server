@@ -16,14 +16,18 @@ public class TcpServer {
     try (ServerSocket server = new ServerSocket(port)) {
       System.out.println("TCP Echo server listening on: " + port);
 
-      Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-        System.out.println("Shutting down server...");
-        try {
-          server.close();
-        } catch (IOException ignore) {}
-        executor.shutdown();
-        System.out.println("Server stopped");
-      }));
+      Runtime.getRuntime()
+          .addShutdownHook(
+              new Thread(
+                  () -> {
+                    System.out.println("Shutting down server...");
+                    try {
+                      server.close();
+                    } catch (IOException ignore) {
+                    }
+                    executor.shutdown();
+                    System.out.println("Server stopped");
+                  }));
 
       while (true) {
         Socket socket = server.accept();
@@ -37,11 +41,13 @@ public class TcpServer {
   private static void handleSocket(final Socket socket) {
     Objects.requireNonNull(socket, "socket must not be null");
 
-    try (
-      InputStream in = socket.getInputStream();
-      OutputStream out = socket.getOutputStream();
-    ) {
-      System.out.println("Accepted connection from: " + socket.getInetAddress().getHostAddress() + " " + socket.getPort());
+    try (InputStream in = socket.getInputStream();
+        OutputStream out = socket.getOutputStream(); ) {
+      System.out.println(
+          "Accepted connection from: "
+              + socket.getInetAddress().getHostAddress()
+              + " "
+              + socket.getPort());
 
       byte[] buffer = new byte[1024];
       int bytesRead;
@@ -55,7 +61,8 @@ public class TcpServer {
       try {
         socket.close();
         System.out.println("Client Disconnected");
-      } catch (Exception ignore) {}
+      } catch (Exception ignore) {
+      }
     }
   }
 }

@@ -1,12 +1,11 @@
 package org.example;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
-
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 public class UdpServerTest {
   static Thread serverThread;
@@ -22,7 +21,8 @@ public class UdpServerTest {
     DatagramSocket socket = new DatagramSocket();
     byte[] bytes = "Hello UDP".getBytes();
 
-    DatagramPacket sendPacket = new DatagramPacket(bytes, bytes.length, InetAddress.getByName("localhost"), 3000);
+    DatagramPacket sendPacket =
+        new DatagramPacket(bytes, bytes.length, InetAddress.getByName("localhost"), 3000);
     socket.send(sendPacket);
 
     byte[] bytes2 = new byte[1024];

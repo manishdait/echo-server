@@ -10,11 +10,14 @@ public class UdpServer {
       DatagramSocket socket = new DatagramSocket(port);
       System.out.println("UDP Echo server listening on: " + port);
 
-      Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-        System.out.println("Shutting down server...");
-        socket.close();
-        System.out.println("Server stopped");
-      }));
+      Runtime.getRuntime()
+          .addShutdownHook(
+              new Thread(
+                  () -> {
+                    System.out.println("Shutting down server...");
+                    socket.close();
+                    System.out.println("Server stopped");
+                  }));
 
       byte[] buffer = new byte[1024];
 
@@ -23,12 +26,9 @@ public class UdpServer {
         socket.receive(packet);
         System.out.println("Receive packet from: " + packet.getAddress() + " " + packet.getPort());
 
-        DatagramPacket response = new DatagramPacket(
-          packet.getData(),
-          packet.getLength(),
-          packet.getAddress(),
-          packet.getPort()
-        );
+        DatagramPacket response =
+            new DatagramPacket(
+                packet.getData(), packet.getLength(), packet.getAddress(), packet.getPort());
 
         socket.send(response);
       }
