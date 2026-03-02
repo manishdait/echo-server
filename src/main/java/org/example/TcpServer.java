@@ -12,6 +12,15 @@ public class TcpServer {
     try (ServerSocket server = new ServerSocket(port)) {
       System.out.println("TCP Echo server listening on: " + port);
 
+      Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+        System.out.println("Shutting down server...");
+        try {
+          server.close();
+        } catch (IOException ignore) {}
+
+        System.out.println("Server stopped");
+      }));
+
       while (true) {
         Socket socket = server.accept();
         new Thread(() -> handleSocket(socket)).start();
