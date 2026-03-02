@@ -19,7 +19,7 @@ public class Echo {
     Objects.requireNonNull(args, "args must not be null");
 
     if (args.length == 0) {
-      return ServerType.UDP;
+      return ServerType.TCP;
     }
 
     final String serverType = args[0];

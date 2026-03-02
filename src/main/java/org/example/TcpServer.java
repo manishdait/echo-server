@@ -6,8 +6,12 @@ import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class TcpServer {
+  private static final ExecutorService executor = Executors.newFixedThreadPool(10);
+
   public static void init(final int port) {
     try (ServerSocket server = new ServerSocket(port)) {
       System.out.println("TCP Echo server listening on: " + port);
@@ -17,13 +21,13 @@ public class TcpServer {
         try {
           server.close();
         } catch (IOException ignore) {}
-
+        executor.shutdown();
         System.out.println("Server stopped");
       }));
 
       while (true) {
         Socket socket = server.accept();
-        new Thread(() -> handleSocket(socket)).start();
+        executor.submit(() -> handleSocket(socket));
       }
     } catch (IOException e) {
       throw new RuntimeException(e);
